@@ -16,10 +16,12 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
 
         // Normalize value between 0 and 1
         const normalized = (value - minVal) / range;
-        // Interpolate between light green and dark green
-        // Green hue is approx 142
-        const lightness = 96 - (normalized * 56); // 96 -> 40
-        return `hsl(142, 76%, ${lightness}%)`;
+        // Interpolate between Yellow (60), Green (120), and Blue (200)
+        // Map normalized value (0-1) to Hue (60-200)
+        const hue = 60 + (normalized * 140);
+        // Keep lightness relatively high for readability, maybe darken slightly for blue
+        const lightness = 90 - (normalized * 40); // 90 -> 50
+        return `hsl(${hue}, 80%, ${lightness}%)`;
     };
 
     const getTextColor = (value, qcState) => {
@@ -95,8 +97,8 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
                     <span>Under-represented (Click twice)</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: 'hsl(142, 76%, 68%)' }}></div>
-                    <span>Normal (Click thrice to reset)</span>
+                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: 'linear-gradient(to right, hsl(60, 80%, 90%), hsl(130, 80%, 70%), hsl(200, 80%, 50%))' }}></div>
+                    <span>Normal (Yellow -&gt; Green -&gt; Blue)</span>
                 </div>
             </div>
         </div>
