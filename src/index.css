@@ -1,0 +1,149 @@
+:root {
+  --primary-color: #2563eb;
+  --bg-color: #f8fafc;
+  --panel-bg: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Left Panel */
+.sidebar {
+  width: 300px;
+  background-color: var(--panel-bg);
+  border-right: 1px solid var(--border-color);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.02);
+  z-index: 10;
+}
+
+.sidebar h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* File Upload */
+.upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #f8fafc;
+}
+
+.upload-area:hover {
+  border-color: var(--primary-color);
+  background-color: #eff6ff;
+}
+
+.upload-area p {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* Plate Grid */
+.plate-container {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+  overflow: auto;
+  max-width: 100%;
+}
+
+.plate-grid {
+  display: grid;
+  grid-template-columns: 30px repeat(12, 1fr);
+  gap: 4px;
+  align-items: center;
+}
+
+.header-row {
+  display: contents;
+}
+
+.header-cell {
+  text-align: center;
+  font-weight: 600;
+  color: #64748b;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.row-label {
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.well {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1e293b;
+  transition: transform 0.2s;
+  border: 1px solid rgba(0,0,0,0.05);
+  width: 40px;
+  height: 40px;
+  margin: 2px;
+}
+
+.well:hover {
+  transform: scale(1.15);
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-color: rgba(0,0,0,0.1);
+}
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8;
+}
