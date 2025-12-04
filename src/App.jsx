@@ -71,7 +71,7 @@ function App() {
                   cursor: 'pointer'
                 }}
               >
-                Force 96
+                96 Plate
               </button>
               <button
                 onClick={() => setForcePlateType('384')}
@@ -85,7 +85,7 @@ function App() {
                   cursor: 'pointer'
                 }}
               >
-                Force 384
+                384 Plate
               </button>
             </div>
 

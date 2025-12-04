@@ -16,9 +16,10 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
 
         // Normalize value between 0 and 1
         const normalized = (value - minVal) / range;
-        // Interpolate between light blue (#eff6ff) and dark blue (#1e40af)
+        // Interpolate between light green and dark green
+        // Green hue is approx 142
         const lightness = 96 - (normalized * 56); // 96 -> 40
-        return `hsl(215, 90%, ${lightness}%)`;
+        return `hsl(142, 76%, ${lightness}%)`;
     };
 
     const getTextColor = (value, qcState) => {
@@ -41,7 +42,7 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
                 className="plate-grid"
                 style={{
                     gridTemplateColumns: `30px repeat(${dimensions.cols}, 1fr)`,
-                    gap: isHighDensity ? '2px' : '4px'
+                    gap: isHighDensity ? '1px' : '4px'
                 }}
             >
                 {/* Header Row */}
@@ -68,9 +69,9 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
                                         backgroundColor: hasValue ? getColor(value, qcState) : '#f1f5f9',
                                         color: hasValue ? getTextColor(value, qcState) : '#cbd5e1',
                                         cursor: hasValue ? 'pointer' : 'default',
-                                        width: isHighDensity ? '24px' : '40px',
-                                        height: isHighDensity ? '24px' : '40px',
-                                        fontSize: isHighDensity ? '0.6rem' : '0.75rem',
+                                        width: isHighDensity ? '28px' : '40px',
+                                        height: isHighDensity ? '28px' : '40px',
+                                        fontSize: isHighDensity ? '0.65rem' : '0.75rem',
                                     }}
                                     onClick={() => hasValue && onCellClick && onCellClick(cellId)}
                                     title={hasValue ? `Well ${rowLabel}${colIndex + 1}: ${value}${qcState ? ` (${qcState.toUpperCase()})` : ''}` : 'Empty'}
@@ -94,7 +95,7 @@ export function PlateHeatmap({ data, qcStates = {}, onCellClick, dimensions = { 
                     <span>Under-represented (Click twice)</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: 'hsl(215, 90%, 68%)' }}></div>
+                    <div style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: 'hsl(142, 76%, 68%)' }}></div>
                     <span>Normal (Click thrice to reset)</span>
                 </div>
             </div>
